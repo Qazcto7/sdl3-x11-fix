@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.kazim.sdl3x11fix.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "RenderSystemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
