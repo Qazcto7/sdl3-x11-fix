@@ -1,6 +1,6 @@
-# SDL3 X11 Fix (Fabric 26.4)
+# SDL3 X11 Fix (Fabric 26.4.x)
 
-A lightweight client-side Fabric mod for **Minecraft 26.4** that fixes infinite Vulkan swapchain creation loops on **Linux Wayland** systems running **legacy NVIDIA drivers** (such as `470.x`).
+A lightweight client-side Fabric mod for **Minecraft 26.4 / 26.4.1** that fixes infinite Vulkan swapchain creation loops on **Linux Wayland** systems running **legacy NVIDIA drivers** (such as `470.x`).
 
 ## Why is this needed?
 Minecraft 26.4 migrated to SDL3 and defaults to native Wayland on Linux. Legacy NVIDIA drivers (e.g. `470.256.02`) cannot create a Vulkan swapchain on `VK_KHR_wayland_surface`, causing the game to hang/loop on startup unless `SDL_VIDEODRIVER=x11` is manually configured in the launcher.
@@ -21,8 +21,8 @@ Generated at `config/sdl3-x11-fix.properties` on first launch:
 - `respectEnvOverride`: `true` (respects explicit `SDL_VIDEODRIVER` / `SDL_VIDEO_DRIVER` env vars)
 
 ## Building
-Requires JDK 25+ and a local Minecraft 26.4 + Fabric Loader 0.20.x installation (`~/.sklauncher` or `~/.minecraft`):
+Requires JDK 25+ and a local Minecraft 26.4 / 26.4.1 + Fabric Loader 0.20.x installation (`~/.sklauncher` or `~/.minecraft`):
 ```bash
 ./build.sh
 ```
-Output JAR: `build/libs/sdl3_x11_fix-mc26.4-1.0.0.jar`
+Output JAR: `build/libs/sdl3_x11_fix-mc26.4.x-1.0.1.jar`

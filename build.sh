@@ -9,20 +9,26 @@ CLASSES_DIR="$BUILD_DIR/classes"
 OUT_DIR="$BUILD_DIR/libs"
 
 MC_HOME="${MC_HOME:-$HOME/.sklauncher}"
-if [[ ! -f "$MC_HOME/versions/26.4/26.4.jar" && -f "$HOME/.minecraft/versions/26.4/26.4.jar" ]]; then
+if [[ ! -d "$MC_HOME/versions" && -d "$HOME/.minecraft/versions" ]]; then
     MC_HOME="$HOME/.minecraft"
 fi
 
-MC_JAR="$MC_HOME/versions/26.4/26.4.jar"
-MC_JSON="$MC_HOME/versions/26.4/26.4.json"
+if [[ -z "${MC_VERSION:-}" ]]; then
+    MC_VERSION="$(find "$MC_HOME/versions" -maxdepth 1 -mindepth 1 -type d \
+        \( -name '26.4' -o -name '26.4.[0-9]*' \) -printf '%f\n' 2>/dev/null | sort -V | tail -n 1 || true)"
+fi
+MC_VERSION="${MC_VERSION:-26.4.1}"
+
+MC_JAR="$MC_HOME/versions/$MC_VERSION/$MC_VERSION.jar"
+MC_JSON="$MC_HOME/versions/$MC_VERSION/$MC_VERSION.json"
 if [[ ! -f "$MC_JAR" || ! -f "$MC_JSON" ]]; then
-    echo "ERROR: Minecraft 26.4 JAR/JSON not found at: $MC_JAR" >&2
+    echo "ERROR: Minecraft $MC_VERSION JAR/JSON not found at: $MC_JAR" >&2
     exit 1
 fi
 
-FABRIC_JSON="$(find "$MC_HOME/versions" -maxdepth 2 -type f -name 'fabric-loader-*-26.4.json' 2>/dev/null | sort -V | tail -n 1 || true)"
+FABRIC_JSON="$(find "$MC_HOME/versions" -maxdepth 2 -type f -name "fabric-loader-*-${MC_VERSION}.json" 2>/dev/null | sort -V | tail -n 1 || true)"
 if [[ -z "$FABRIC_JSON" || ! -f "$FABRIC_JSON" ]]; then
-    echo "ERROR: fabric-loader-*-26.4.json not found in: $MC_HOME/versions" >&2
+    echo "ERROR: fabric-loader-*-${MC_VERSION}.json not found in: $MC_HOME/versions" >&2
     exit 1
 fi
 
@@ -42,7 +48,7 @@ JAR_TOOL="$JDK_BIN/jar"
 
 MOD_ID="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["id"])' "$RES_DIR/fabric.mod.json")"
 MOD_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["version"])' "$RES_DIR/fabric.mod.json")"
-OUT_JAR="$OUT_DIR/${MOD_ID}-mc26.4-${MOD_VERSION}.jar"
+OUT_JAR="$OUT_DIR/${MOD_ID}-mc26.4.x-${MOD_VERSION}.jar"
 
 echo "[SDL3-X11-Fix] JDK: $("$JAVAC" -version 2>&1)"
 echo "[SDL3-X11-Fix] MC Jar: $MC_JAR"
